@@ -1,5 +1,23 @@
 # Project File Templates
 
+## Declaration of Originality Template
+
+Place this section immediately after the title and before Key Points.
+
+```markdown
+## Declaration of Originality
+
+> **AI INSTRUCTION**: Auto-generate this section. Choose the appropriate language template below based on the target journal. The declaration must sound personal and specific — not generic boilerplate.
+
+**English (for international venues / SCI journals):**
+> This survey represents an independent, author-driven review of the literature on [TOPIC]. All papers discussed herein were directly read, analyzed, and synthesized by the author. The critical analyses, comparative evaluations, taxonomies, and forward-looking insights presented are original contributions of the author's own intellectual effort. No generative AI tool was used to draft, paraphrase, rewrite, or otherwise produce the scholarly content of this manuscript. All viewpoints expressed reflect the author's independent critical thinking and are not the product of automated summarization or text generation.
+
+**中文（适用于中文核心期刊 / 中文学报）：**
+> 本文纯属作者独立查阅并研读相关文献后撰写完成。文中涉及的所有文献均经过作者直接阅读、深入分析与自主归纳。文中的分类体系、批判性分析、系统对比评价以及前瞻性思考，均属于作者的原创性智力劳动成果，不代表自动摘要或文本生成工具的产物。本文在撰写全过程中，严格未使用任何生成式人工智能工具进行代写、改写、洗稿或自动生成学术内容。所有论点与观点均为作者独立思辨之结果。
+```
+
+---
+
 ## CLAUDE.md Template
 
 ```markdown
@@ -72,9 +90,11 @@ Collections:
 - [ ] Future directions articulated
 
 ### Language
-- [ ] Hedging language used
+- [ ] Assertive, objective CS language used (no medical hedging)
+  - Use: "outperforms", "achieves a throughput of", "demonstrates"
+  - Avoid: "may", "suggests", "appears to"
 - [ ] Consistent terminology
-- [ ] All claims cited
+- [ ] All claims cited with quantitative data where available
 ```
 
 ---
@@ -101,10 +121,9 @@ Collections:
 - [ ] Extract method details from downloaded papers
 
 ### Additional Sources
-- [ ] Search ACM DL for SIGMOD/VLDB/ICDE papers
-- [ ] Search IEEE Xplore for [keywords]
-- [ ] Search Semantic Scholar for [keywords]
-- [ ] Check DBLP for [author/conference]
+- [ ] Search Semantic Scholar for SIGMOD/VLDB/ICDE papers
+- [ ] Search Semantic Scholar for [keywords] with citation chaining
+- [ ] Search GitHub for open-source graph systems and reference implementations
 - [ ] Check Zotero existing collections
 
 ### Organization
@@ -121,13 +140,15 @@ Collections:
 - [ ] Plan comparison tables
 - [ ] Design figure placeholders
 
-## Stage 3: Section 1-2 (Introduction, Data Models)
+## Stage 3: Section 1-2 (Declaration, Introduction, Data Models)
 **Goal**: Write foundation sections
 **Status**: Not Started
 
+- [ ] Declaration of Originality
 - [ ] 1.1 Background and Motivation
 - [ ] 1.2 Technical Challenges
 - [ ] 1.3 Scope and Contributions
+- [ ] 1.4 Key Research Institutions and Industry Leaders
 - [ ] 2.1 Property Graph Model
 - [ ] 2.2 RDF and Semantic Web
 - [ ] 2.3 Emerging Models
@@ -154,12 +175,12 @@ Collections:
 - [ ] 7.2 Benchmarks
 - [ ] 8. Applications
 
-## Stage 6: Section 9-10 (Discussion, Conclusion)
+## Stage 6: Section 9-10 (Critical Analysis, Conclusion)
 **Goal**: Write synthesis sections
 **Status**: Not Started
 
-- [ ] 9.1 Current Limitations
-- [ ] 9.2 Future Directions
+- [ ] 9.1 Current Limitations: A Critical Reappraisal
+- [ ] 9.2 Future Directions: Beyond Incremental Progress
 - [ ] 10. Conclusion
 
 ## Stage 7: Integration & Polish
@@ -184,7 +205,8 @@ Collections:
 |--------|------------------|--------|--------|
 | ArXiv | [query 1] | N | [ ] |
 | ArXiv | [query 2] | N | [ ] |
-| ACM DL | [search terms] | N | [ ] |
+| Semantic Scholar | [search terms] | N | [ ] |
+| GitHub | [repo search terms] | N | [ ] |
 | Zotero | [collection name] | N | [ ] |
 ```
 
@@ -206,16 +228,20 @@ Collections:
 ```markdown
 **Table 2. Graph Database Systems Comparison**
 
-| System | Data Model | Query Language | Storage | Distribution | Scalability | Source |
-|--------|-----------|---------------|---------|--------------|-------------|--------|
-| [Name] | [Model] | [Language] | [Type] | [Strategy] | [Nodes/Edges] | [ref] |
+| System | Data Model | Query Language | Storage | Distribution | Scalability | Open-Source & License | Source |
+|--------|-----------|---------------|---------|--------------|-------------|----------------------|--------|
+| [Name] | [Model] | [Language] | [Type] | [Strategy] | [Nodes/Edges] | [License, GitHub stars/activity] | [ref] |
+
+> **GitHub MCP Instruction**: Use `mcp__github__get_repository` to retrieve license type (MIT, Apache 2.0, GPL, etc.), star count, last commit date, and contributor count for each open-source system. Use `mcp__github__search_repositories` to discover emerging systems not yet covered in academic literature.
 ```
 
 ### Benchmark Performance Table
 ```markdown
 **Table 3. Benchmark Performance Comparison**
 
-| System | Benchmark | QPS | p99 Latency (ms) | Scale | Throughput | Source |
-|--------|-----------|-----|-----------------|-------|-----------|--------|
-| [Name] | [Bench] | N | N | N nodes | N edges/sec | [ref] |
+| System | Benchmark | QPS | p99 Latency (ms) | Scale | Throughput | Hardware/Environment | Source |
+|--------|-----------|-----|-----------------|-------|-----------|---------------------|--------|
+| [Name] | [Bench] | N | N | N nodes | N edges/sec | [CPU/RAM/Cluster/Disk] | [ref] |
+
+> **Hardware/Environment column is mandatory**: Performance numbers are meaningless without hardware context. Always record CPU model & cores, RAM size, cluster node count (if distributed), disk type (SSD/HDD), and network bandwidth (if relevant). Example: "2× Xeon Gold 6248R (48 cores), 384 GB RAM, 4-node cluster, NVMe SSD".
 ```

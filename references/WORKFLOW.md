@@ -45,14 +45,23 @@ Max results: 50-100 per query
 - `"SPARQL performance benchmark"`
 - `"GQL standard graph query language"`
 
-#### 2. Semantic Scholar / ACM DL / DBLP (Peer-reviewed Papers)
+#### 2. Semantic Scholar MCP (Primary: Peer-reviewed Papers)
 
 Best for: Published papers from top venues (SIGMOD, VLDB, ICDE, PODS, ICDT, EDBT)
 
+**Priority**: Use Semantic Scholar MCP as the **primary gateway** to ACM DL, IEEE Xplore, and DBLP papers. Semantic Scholar indexes these venues comprehensively and provides a stable API — avoiding direct web crawling that may be rate-limited or blocked.
+
 **Search Strategy:**
-- Use venue filters for premier database conferences
-- Focus on peer-reviewed proceedings
-- Track citation chains from seminal papers
+1. Use `mcp__semanticscholar__search_papers` with venue filters for premier database conferences
+2. Use `mcp__semanticscholar__get_paper_citations` to trace citation chains forward from seminal papers
+3. Use `mcp__semanticscholar__get_paper_references` to trace reference chains backward
+4. Use `mcp__semanticscholar__get_paper_details` to extract abstracts, authors, venue, and year
+
+**Example Queries:**
+- `"graph database query optimization"` with venue filter: SIGMOD, VLDB, ICDE
+- `"distributed graph processing" AND ("partitioning" OR "consistency")`
+- `"graph neural network" AND ("scalability" OR "inductive learning")`
+- `"SPARQL" AND ("benchmark" OR "performance evaluation")`
 
 **Key Venues:**
 - SIGMOD, VLDB, ICDE (database systems)
@@ -60,7 +69,25 @@ Best for: Published papers from top venues (SIGMOD, VLDB, ICDE, PODS, ICDT, EDBT
 - KDD, WWW, NeurIPS (graph analytics and GNN)
 - OSDI, SOSP, ATC (distributed systems)
 
-#### 3. Zotero (Existing Library & Organization)
+#### 3. GitHub MCP (System Engineering Data)
+
+Best for: Gathering engineering data on open-source and commercial graph systems
+
+**Use `mcp__github__search_repositories` to:**
+- Discover emerging graph database systems not yet covered in academic literature
+- Find reference implementations of published algorithms
+- Collect real-world adoption metrics (stars, forks, contributors)
+
+**Use `mcp__github__get_repository` to:**
+- Extract license type for the "Open-Source & License" column in Table 2
+- Record repository activity (last commit, release cadence)
+- Identify main contributors and organizational backing
+
+**Use `mcp__github__get_file_contents` to:**
+- Retrieve README, ARCHITECTURE.md, or design docs for system architecture descriptions
+- Extract benchmark setup scripts and configuration for hardware context
+
+#### 4. Zotero (Existing Library & Organization)
 
 Best for: Managing collected references, existing collections
 
@@ -73,12 +100,13 @@ Best for: Managing collected references, existing collections
 
 **Actions:**
 1. **ArXiv search** - Latest methods and architectures (50-100 papers)
-2. **ACM DL / DBLP search** - Published conference papers (50-100 papers)
-3. **Semantic Scholar search** - Citation-chained related work (30-50 papers)
-4. **Zotero check** - Existing relevant collections
-5. **WebSearch** - Supplementary sources (Google Scholar, IEEE Xplore)
-6. **Categorize** papers by method/application
-7. Create literature matrix:
+2. **Semantic Scholar search** - Published conference papers via ACM DL / IEEE Xplore / DBLP (50-100 papers)
+3. **Semantic Scholar citation chaining** - Forward/backward citation tracking from seminal papers (30-50 papers)
+4. **GitHub repository search** - Open-source graph systems, reference implementations, engineering data (10-20 repos)
+5. **Zotero check** - Existing relevant collections
+6. **WebSearch** - Supplementary sources only when MCP tools lack coverage
+7. **Categorize** papers by method/application
+8. Create literature matrix:
 
 | Category | Subcategory | Key Papers | Count | Source |
 |----------|-------------|------------|-------|--------|
@@ -87,7 +115,7 @@ Best for: Managing collected references, existing collections
 | Storage | CSR, Indexing | [refs] | N | ArXiv |
 | Distributed | Partitioning, Consistency | [refs] | N | ACM DL |
 | GNN | GCN, GAT, GraphSAGE | [refs] | N | ArXiv |
-| Systems | Neo4j, TigerGraph, ... | [refs] | N | Mixed |
+| Systems | Neo4j, TigerGraph, ... | [refs] | N | GitHub / Mixed |
 | Benchmarks | LDBC, Graph500 | [refs] | N | Mixed |
 
 8. **Gap analysis** - Identify missing topics or time periods
@@ -120,14 +148,26 @@ For each major section:
 
 **Required tables:**
 - Table 1: Data Model Comparison
-- Table 2: System Comparison
-- Table 3: Benchmark Performance (if applicable)
+- Table 2: System Comparison (includes Open-Source & License from GitHub MCP)
+- Table 3: Benchmark Performance (includes mandatory Hardware/Environment column)
 
-**Figure placeholders:**
-- Figure 1: Review overview/taxonomy
-- Figure 2: Evolution timeline of graph systems
-- Figure 3: System architecture comparison
-- Figure 4: Query processing pipeline (optional)
+**Figure placeholders — use Mermaid.js syntax for all diagrams:**
+- Figure 1: Review overview/taxonomy (`flowchart TD` or `graph LR`)
+- Figure 2: Evolution timeline of graph systems (`gantt` or `timeline`)
+- Figure 3: System architecture comparison (`flowchart LR` with subgraphs)
+- Figure 4: Query processing pipeline (`flowchart TD`, optional)
+
+> **Mermaid syntax is mandatory**: All diagrams must use Mermaid.js for consistent rendering, version control (plain text), and cross-platform compatibility. Example:
+> ```mermaid
+> flowchart TD
+>     A[Graph Query] --> B{Parser}
+>     B --> C[Cypher/GQL AST]
+>     C --> D[Semantic Analysis]
+>     D --> E{Cost-Based Optimizer}
+>     E --> F[Physical Plan]
+>     F --> G[Traversal Engine]
+>     G --> H[Result Set]
+> ```
 
 ## Phase 6: Quality Assurance
 
@@ -138,11 +178,13 @@ For each major section:
 
 **Content check:**
 - [ ] All major systems/methods covered
+- [ ] Declaration of Originality present and well-written
+- [ ] Section 1.4 institutions and scholars profiled
 - [ ] Limitations discussed
 - [ ] Future directions articulated
 
 **Language check:**
-- [ ] Hedging language used
+- [ ] Assertive, objective CS language (no medical/biology hedging)
 - [ ] Terminology consistent
 - [ ] Transitions smooth
 

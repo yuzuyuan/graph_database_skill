@@ -1,6 +1,14 @@
 # Domain-Specific Method Categories
 
+> **Last Updated**: 2026-04-28 &nbsp;|&nbsp; **Scope**: Graph databases and graph processing systems &nbsp;|&nbsp; **Target**: Academic survey papers (foundational references marked with ★)
+
 ## Graph Data Models
+
+### Canonical References
+- ★ Angles, R., Gutierrez, C. "Survey of graph database models." *ACM Computing Surveys*, 2008. (Foundational taxonomy of graph data models)
+- ★ Angles, R. et al. "Foundations of modern query languages for graph databases." *ACM Computing Surveys*, 2017. (Formal foundations of property graph and RDF query languages)
+- ★ Hogan, A. et al. "Knowledge graphs." *ACM Computing Surveys*, 2021. (Comprehensive survey of RDF, OWL, and knowledge graph standards)
+- ISO/IEC 39075:2024 — GQL standard (Authoritative specification for property graph querying)
 
 ### Property Graph Model
 - Labeled directed graphs with properties on vertices and edges
@@ -22,6 +30,12 @@
 ---
 
 ## Query Languages
+
+### Canonical References
+- ★ Wood, P.T. "Query languages for graph databases." *SIGMOD Record*, 2012. (First systematic comparison of graph query languages)
+- ★ Angles, R. et al. "Foundations of modern query languages for graph databases." *ACM Computing Surveys*, 2017.
+- ★ Francis, N. et al. "Cypher: An evolving query language for property graphs." *SIGMOD*, 2018. (Definitive paper on Cypher design and semantics)
+- ★ Deutsch, A. et al. "Graph pattern matching in GQL and SQL/PGQ." *SIGMOD*, 2022. (Formal semantics of the ISO GQL standard)
 
 ### Pattern Matching Languages
 1. Cypher (Neo4j, openCypher)
@@ -45,6 +59,11 @@
 ---
 
 ## Storage and Indexing
+
+### Canonical References
+- ★ Robinson, I., Webber, J., Eifrem, E. "Graph Databases." *O'Reilly Media*, 2015. (Industry reference on native graph storage internals)
+- ★ Sun, W. et al. "SQL Graph Resurgence: Is the relational database all you need?" *VLDB*, 2023. (Critical benchmark: DuckDB/SQL Server recursive CTE vs. native graph databases)
+- ★ Besta, M. et al. "Slim graph: Practical lossy graph compression for approximate graph processing." *ACM TODS*, 2019.
 
 ### Graph Storage Layouts
 1. Adjacency lists (linked lists, arrays)
@@ -70,6 +89,12 @@
 ---
 
 ## Distributed Graph Processing
+
+### Canonical References
+- ★ Malewicz, G. et al. "Pregel: A system for large-scale graph processing." *SIGMOD*, 2010. (Seminal vertex-centric programming model)
+- ★ Gonzalez, J.E. et al. "PowerGraph: Distributed graph-parallel computation on natural graphs." *OSDI*, 2012. (Vertex-cut partitioning and GAS model)
+- ★ Gonzalez, J.E. et al. "GraphX: Graph processing in a distributed dataflow framework." *OSDI*, 2014. (Unification of graph and relational processing on Spark)
+- ★ Zhu, X. et al. "Gemini: A computation-centric distributed graph processing system." *OSDI*, 2016. (State-of-the-art shared-memory + distributed hybrid)
 
 ### Graph Partitioning
 1. Offline partitioning (METIS, KaHIP, LDG)
@@ -102,6 +127,13 @@
 ---
 
 ## Graph Algorithms and Analytics
+
+### Canonical References
+- ★ Page, L. et al. "The PageRank citation ranking: Bringing order to the web." *Stanford InfoLab*, 1999.
+- ★ Brandes, U. "A faster algorithm for betweenness centrality." *Journal of Mathematical Sociology*, 2001.
+- ★ Blondel, V.D. et al. "Fast unfolding of communities in large networks." *JSTAT*, 2008. (Louvain algorithm)
+- ★ Traud, A.L. et al. "Social structure of Facebook networks." *Physica A*, 2012. (Community detection at scale)
+- ★ Yan, X., Han, J. "gSpan: Graph-based substructure pattern mining." *ICDM*, 2002.
 
 ### Traversal and Path Queries
 1. Breadth-first / depth-first search
@@ -143,6 +175,13 @@
 
 ## Graph Neural Networks (GNNs)
 
+### Canonical References
+- ★ Kipf, T.N., Welling, M. "Semi-supervised classification with graph convolutional networks." *ICLR*, 2017. (GCN — foundational message-passing architecture)
+- ★ Hamilton, W.L. et al. "Inductive representation learning on large graphs." *NeurIPS*, 2017. (GraphSAGE — neighborhood sampling for scalability)
+- ★ Veličković, P. et al. "Graph attention networks." *ICLR*, 2018. (GAT — attention-based neighbor aggregation)
+- ★ Xu, K. et al. "How powerful are graph neural networks?" *ICLR*, 2019. (GIN — theoretical expressiveness limits of GNNs vs. WL test)
+- ★ Wu, Z. et al. "A comprehensive survey on graph neural networks." *IEEE TNNLS*, 2021. (Broad survey of GNN architectures and applications)
+
 ### Message Passing Frameworks
 1. GCN (Kipf & Welling, 2017)
 2. GraphSAGE (Hamilton et al., 2017)
@@ -171,6 +210,13 @@
 ---
 
 ## Systems and Benchmarks
+
+### Canonical References
+- ★ Robinson, I. et al. "Graph Databases." *O'Reilly*, 2015. (Industry reference on native graph databases)
+- ★ Angles, R. et al. "The LDBC social network benchmark." *VLDB*, 2019. (Definitive benchmark for graph OLTP)
+- ★ Szárnyas, G. et al. "The LDBC social network benchmark: Business intelligence workload." *PVLDB*, 2022. (Graph OLAP benchmark)
+- ★ Deutsch, A. et al. "TigerGraph: A native MPP graph database." *arXiv*, 2019. (System architecture paper)
+- ★ Papailiou, N. et al. "Graph-aware, workload-adaptive SPARQL query caching." *SIGMOD*, 2015.
 
 ### Native Graph Databases
 1. Neo4j (property graph, Cypher, Java)
